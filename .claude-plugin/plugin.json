@@ -1,0 +1,12 @@
+{
+  "name": "prime-context",
+  "description": "Prime project context at the start of a session: read the project's words, map the structure, name the stack and key files, summarize recent git, and produce a compact orientation.",
+  "author": {
+    "name": "HermeticOrmus",
+    "url": "https://github.com/HermeticOrmus"
+  },
+  "homepage": "https://github.com/HermeticOrmus/prime-context-skills",
+  "repository": "https://github.com/HermeticOrmus/prime-context-skills",
+  "license": "MIT",
+  "keywords": ["context", "priming", "onboarding", "skills"]
+}
