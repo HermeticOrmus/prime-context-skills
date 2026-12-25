@@ -19,6 +19,8 @@
 
 A single `CLAUDE.md` that loads the essential context of a project at the start of a session, so the first real task lands with full orientation instead of a cold start.
 
+Install it in one line: see [Install](#install).
+
 ## The problem
 
 The assistant begins every session blind to the project. It does not know what the project is, how it is laid out, what stack it runs on, or what work is in flight. The first prompt of a session pays for that gap: the assistant either guesses at structure and gets it wrong, or burns the prompt asking questions that the repository already answers.
@@ -39,6 +41,38 @@ Full content: [`CLAUDE.md`](CLAUDE.md). Worked examples: [`EXAMPLES.md`](EXAMPLE
 
 ## Install
 
+### One line, as a Claude Code plugin
+
+```bash
+claude plugin install prime-context --marketplace HermeticOrmus/prime-context-skills
+```
+
+This adds the repository as a plugin marketplace and installs its one plugin, `prime-context`, which carries the skill in [`skills/prime-context/`](skills/prime-context/). Check it with `claude plugin details prime-context`: the component inventory reads `Skills (1)  prime-context`. In a session the skill is `/prime-context:prime-context`.
+
+Tested on Claude Code 2.1.358. `claude plugin validate` reports that the one-step form needs Claude Code 2.1.275 or later. The same install in two steps:
+
+```bash
+claude plugin marketplace add HermeticOrmus/prime-context-skills
+claude plugin install prime-context@prime-context-skills
+```
+
+### One line, with the `skills` CLI
+
+```bash
+npx skills add HermeticOrmus/prime-context-skills -g -a claude-code -y
+```
+
+This copies the skill to `~/.claude/skills/prime-context`. Tested with `skills` 1.12.2. To see what the repository offers without installing, run `npx skills add HermeticOrmus/prime-context-skills --list`.
+
+### Manual copy (fallback)
+
+Clone the repository and copy the skill folder into your personal skills directory:
+
+```bash
+git clone https://github.com/HermeticOrmus/prime-context-skills.git
+mkdir -p ~/.claude/skills && cp -r prime-context-skills/skills/prime-context ~/.claude/skills/
+```
+
 ### As a project CLAUDE.md
 
 Drop [`CLAUDE.md`](CLAUDE.md) at the root of your repository. Claude Code picks it up automatically. Merge with existing project instructions if any.
@@ -47,16 +81,12 @@ Drop [`CLAUDE.md`](CLAUDE.md) at the root of your repository. Claude Code picks 
 curl -o CLAUDE.md https://raw.githubusercontent.com/HermeticOrmus/prime-context-skills/main/CLAUDE.md
 ```
 
-### As a Claude Code skill
-
-The same content is packaged as a skill under [`skills/prime-context/`](skills/prime-context/) for `~/.claude/skills/`. See the `SKILL.md` inside for installation.
-
 ### As a `/prime` slash command
 
 To invoke priming on demand, save the protocol as a slash command. Copy [`CLAUDE.md`](CLAUDE.md) to `~/.claude/commands/prime.md`, then run `/prime` at the start of any session.
 
 ```bash
-curl -o ~/.claude/commands/prime.md https://raw.githubusercontent.com/HermeticOrmus/prime-context-skills/main/CLAUDE.md
+curl --create-dirs -o ~/.claude/commands/prime.md https://raw.githubusercontent.com/HermeticOrmus/prime-context-skills/main/CLAUDE.md
 ```
 
 ### In Cursor

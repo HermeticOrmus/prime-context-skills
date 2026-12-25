@@ -1,0 +1,15 @@
+{
+  "name": "prime-context-skills",
+  "description": "One plugin: the prime-context skill for Claude Code.",
+  "owner": {
+    "name": "HermeticOrmus",
+    "url": "https://github.com/HermeticOrmus"
+  },
+  "plugins": [
+    {
+      "name": "prime-context",
+      "source": "./",
+      "description": "Prime project context at the start of a session: read the project's words, map the structure, name the stack and key files, summarize recent git, and produce a compact orientation."
+    }
+  ]
+}
